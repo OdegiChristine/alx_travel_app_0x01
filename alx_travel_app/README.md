@@ -96,3 +96,33 @@ python manage.py migrate
 ```bash
 python manage.py seed
 ```
+
+---
+
+## 🔧 API Endpoints Setup
+The application provides RESTful API endpoints for managing listings and bookings using Django REST Framework.
+
+### ✅ Implemented Features
+- ModelViewSet for Listings
+A `ListingViewSet` provides full CRUD functionality (Create, Read, Update, Delete) for managing property listings. It uses the `ListingSerializer` and is accessible under the `/api/listings/` endpoint.
+
+- ModelViewSet for Bookings
+A `BookingViewSet` manages user bookings associated with listings. It supports full CRUD operations via `/api/bookings/`.
+
+- Router Configuration
+Both viewsets are registered with a `DefaultRouter` to automatically generate clean and RESTful URL patterns.
+
+- Namespaced API URLs
+All endpoints are grouped under the `/api/` prefix to provide a consistent API namespace for external clients.
+
+### 🔗 Example Endpoints
+- `GET /api/listings/` – List all listings
+- `POST /api/listings/` – Create a new listing
+- `GET /api/listings/<id>/` – Retrieve a listing by ID
+- `PUT/PATCH /api/listings/<id>/` – Update a listing
+- `DELETE /api/listings/<id>/` – Delete a listing
+- `GET /api/bookings/` – List all bookings
+- `POST /api/bookings/` – Create a new booking
+- `GET /api/bookings/<id>/` – Retrieve a booking by ID
+- `PUT/PATCH /api/bookings/<id>/` – Update a booking
+- `DELETE /api/bookings/<id>/` – Cancel or delete a booking
